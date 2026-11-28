@@ -1,7 +1,7 @@
 # MOTION 15 — Performance Edition
 
 A targeted performance pass on top of the **complete MOTION 14 project**
-(including Claude's MOTION 10–13 work and the restored demo receipt printer).
+(including the MOTION 10–13 updates and the restored demo receipt printer).
 
 ## What changed
 
