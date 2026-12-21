@@ -30,6 +30,4 @@ Double-click `start_windows.bat` on Windows (requires Node 22.13+); open http://
 - Node syntax checks on JavaScript files: passed.
 - Node unit/integration test suite: 42 passed (33 unit + 9 server).
 - Chromium DOM smoke check with local assets injected inline: storefront initializes without console exceptions; product dialog, one-line cart, checkout and receipt/replay work; footer quality toggle updates correctly.
-- **Limitations:** the execution environment blocks normal browser navigation to `http://127.0.0.1` and `file://`; therefore a real-world CPU/GPU FPS benchmark and full photo-accurate visual check could not be completed here. Performance improvements are grounded in removal of expensive paint patterns, not an invented FPS number.
-
-Use Chrome DevTools → Performance on your Windows laptop to compare actual frame times before/after. Other factors (GPU hardware acceleration, browser extensions and power settings) can also affect perceived stutter.
+- This version was checked for DOM behavior only. Frame time and hardware acceleration still need to be measured in a browser on the target device.
