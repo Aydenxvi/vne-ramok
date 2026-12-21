@@ -16,8 +16,7 @@ function readSessionToken(req) {
   return cookie ? cookie.slice('vr_session='.length) : null;
 }
 
-// Looks up the logged-in user for a request, or null when there isn't one.
-// Never throws — callers that require a login call requireLogin() instead.
+// Anonymous requests return null. Use requireLogin for protected routes.
 function requestUser(req) {
   const token = readSessionToken(req);
   if (!token || !/^[0-9a-f]{64}$/.test(token)) return null;
@@ -32,8 +31,6 @@ function sessionCookie(token, maxAge) {
   return `vr_session=${token || ''}; HttpOnly; Path=/; SameSite=Strict; Max-Age=${maxAge}; ${SECURE ? 'Secure; ' : ''}Priority=High`;
 }
 
-// Creates a new session row for `id` and returns the Set-Cookie header value
-// to send back with the response.
 function loginSession(id) {
   const token = crypto.randomBytes(32).toString('hex');
   const tokenhash = crypto.createHash('sha256').update(token).digest('hex');

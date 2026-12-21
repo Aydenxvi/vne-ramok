@@ -6,11 +6,11 @@
 
 ![VNE RAMOK homepage](screenshots/portfolio/01-home.webp)
 
-## Context
+## Starting point
 
-VNE RAMOK is an experimental streetwear storefront designed to combine strong editorial identity with real interface behavior. The core challenge was to build a memorable shopping experience that demonstrates both **frontend craft** and **backend engineering** without presenting fictional payments as real commerce.
+The lookbook and the catalog share products. Selecting a hotspot opens the item in the photo. The challenge was keeping the same choices, prices and colors visible when switching between the catalog, the 3D studio and checkout.
 
-The art direction centers on oversized condensed typography, a stone/off-white base, near-black surfaces, and electric-lime accents. Interactions are restrained enough to retain usability: product stacks, lookbook hotspots, tactile controls, animated navigation, and a printed-receipt finale.
+The big type and lime accents carry over to the smaller controls, including the cart and receipt.
 
 ## Experience and key interactions
 
@@ -55,14 +55,10 @@ flowchart LR
 
 Public/demo and local modes share the same core interface but have intentionally different permissions. The hosted version does not accept real payments, even though the checkout and receipt are interactive.
 
-## Quality, accessibility and honest limits
+## Testing the two modes
 
-The project contains unit and HTTP integration tests (`npm test`), supports reduced-motion preferences and includes desktop/mobile responsive layouts. Its 3D viewer is a stylized representation, and the supplied screenshots are evidence of appearance on a particular desktop rather than a guarantee of rendering across every device.
+With `PUBLIC_DEMO=1`, finish a fictional order and reload the page. No customer record should be created. With the default local setup, check the same flow against the SQLite order history. The [HTTP tests](../tests/public-demo.integration.test.js) cover the public restrictions.
 
-This remains a **portfolio project**, not a security-audited production store: real payment gateways, shipping carriers, production privacy infrastructure and full catalog operations are out of scope.
-
-## Outcome
-
-A publicly accessible interactive demo on Render, with documented source code on GitHub, a 3D product customization experience, a working local Node.js/SQLite backend and a fictional commerce journey that culminates in an animated paper receipt.
+Motion can be reduced through the operating system preference. The mannequin shows color and silhouette. It cannot predict sizing or fit.
 
 **[Open VNE RAMOK](https://vne-ramok-portfolio.onrender.com/) · [View code](https://github.com/Aydenxvi/vne-ramok)**

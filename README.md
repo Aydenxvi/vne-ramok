@@ -1,16 +1,14 @@
-# VNE RAMOK — Digital Fashion Studio
+# VNE RAMOK
 
-**An interactive streetwear storefront built as a full-stack portfolio project.** Editorial motion design, a 3D outfit builder, and a complete fictional checkout experience.
+A streetwear shop where you can pick an item straight from a lookbook photo, put together an outfit on a 3D mannequin and print a fictional receipt.
 
-**[Explore the live demo](https://vne-ramok-portfolio.onrender.com/)** · **[View the source](https://github.com/Aydenxvi/vne-ramok)** · **[Read the case study](docs/CASE_STUDY.md)**
+[Open the demo](https://vne-ramok-portfolio.onrender.com/) · [Source](https://github.com/Aydenxvi/vne-ramok) · [Design and code](docs/CASE_STUDY.md)
 
-> **Portfolio demo — not a real store.** Payments are never charged. In the hosted demo, customer contact details and orders are not persisted, and account/admin features are disabled.
+The public demo discards contact details and orders. Run it locally to try the accounts, SQLite order history and admin pages. Neither version charges a card.
 
 ![VNE RAMOK — storefront](docs/screenshots/portfolio/01-home.webp)
 
-## The experience
-
-A streetwear concept built around expressive typography, a restrained lime-and-stone palette, and interactions that make choosing clothes feel like exploring a digital fashion editorial.
+## Try it
 
 | Interactive LOOKBOOK | 3D OUTFIT STUDIO |
 | :--- | :--- |
@@ -24,15 +22,11 @@ A streetwear concept built around expressive typography, a restrained lime-and-s
 
 **[See all nine project screenshots](docs/SCREENSHOTS.md)**
 
-## Features
+## Two details to look at
 
-- **Fashion storefront:** responsive navigation, product catalog, product pages, size/color options, and quick cart interactions.
-- **New Drop & Lookbook:** an animated stack of arrivals, editorial photos, clickable hotspots, and coordinated product recommendations.
-- **3D Outfit Studio:** original coordinated GLB models, 360° view, garment switching, color selections, and outfit pricing. Stylized visualization, not a physics-based virtual try-on.
-- **Demo checkout:** delivery options, totals, discount UI and an animated paper receipt. No card processing or actual purchases.
-- **Local full-stack mode:** account registration, session login, SQLite order storage, and an administrator interface for products and orders.
-- **Public portfolio mode:** catalog, outfit builder and fictional checkout remain usable; registration and admin access are disabled and customer/order details are not stored.
-- **Performance and access:** on-demand WebGL rendering, lazy-loaded media where applicable, responsive layouts and reduced-motion support.
+The mannequin and all six garments share the same pose and scale. [The WebGL viewer](outfit-glb.js) loads pieces as you select them. [The wardrobe](wardrobe.js) tracks selections and the running total.
+
+The same server has two modes. [Public demo rules](server/public-demo.js) keep the hosted checkout separate from the local order database.
 
 ## Tech stack
 
@@ -74,26 +68,16 @@ node server.js
 PUBLIC_DEMO=1 node server.js
 ```
 
-## Quality and architecture
+## Tests
 
 ```bash
 npm test
 ```
 
-Includes tests for catalog/cart behavior, wardrobe selections, demo receipt, backend logic, and public-demo protections. Browser rendering of 3D may vary by GPU; source tests alone do not guarantee visual fidelity on every device.
-
-- `wardrobe.js` handles outfit selection and price display.
-- `outfit-glb.js` renders selected GLB assets.
-- `server/routes/` holds catalog, account, order, and admin endpoints.
-- `server/public-demo.js` safeguards the hosted presentation mode.
-- `assets/studio-23/` contains lightweight custom 3D assets.
+The tests cover the cart, wardrobe, receipt, HTTP routes and the restrictions in public mode. To check the WebGL view on a particular device, switch garments and rotate the mannequin in a browser.
 
 ## Deployment
 
-The live portfolio is hosted on Render using `Dockerfile` and `render.yaml`. A free instance may need time to wake after inactivity. More deployment detail: [GitHub & Render instructions](docs/GITHUB_RENDER_25_RU.md).
+The [Render configuration](render.yaml) uses Docker. The first visit after inactivity may take a little longer. [Инструкция на русском](docs/GITHUB_RENDER_25_RU.md).
 
-## Scope and acknowledgements
-
-This is a **portfolio demonstration**, not a production-ready commerce platform. It intentionally does not support real payments, carrier integration, verified inventory or transactional email. The visual editorial content is demonstration material. The 3D mannequin and clothing set are stylized original procedural geometry; they do not claim physically accurate fitting.
-
-**[Live demo](https://vne-ramok-portfolio.onrender.com/) · [Case study](docs/CASE_STUDY.md) · [Screenshot gallery](docs/SCREENSHOTS.md)**
+The editorial photos illustrate the storefront. The 3D models are stylized and do not simulate fabric or fit. Payment processing, shipping and stock verification are outside the demo.

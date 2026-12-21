@@ -22,7 +22,7 @@
  let previewReady=false;
  const statusNode=id('outfit-3d-status'),stateNode=id('outfit-3d-state'),retryButton=id('outfit-3d-try');
  const diagButton=id('outfit-3d-diagnostics'),diagDetails=id('outfit-3d-details');
- // Keep the badge outside the overflow-hidden studio, so scrolling never clips it.
+ // The studio clips children while scrolling.
  if(document.body?.append)document.body.append(statusNode);
  function diagnosticText(){
    const stage=id('outfit-canvas');
@@ -86,7 +86,6 @@
    }else mount3DPreview();
  }
  // A tall studio section can enter the viewport while its top badge is off-screen.
- // Keep a small state indicator pinned to the window while this section is visible.
  const outfitSection=id('outfit');
  let visibilityQueued=false;
  function checkStudioViewport(){
@@ -236,7 +235,7 @@
   const btn=id('outfit-add');btn.classList.remove('outfit-added');void btn.offsetWidth;btn.classList.add('outfit-added');
  });
  id('outfit-reset').addEventListener('click',()=>{chosen={top:pools.top[0]?.id||null,bottom:pools.bottom[0]?.id||null,accessory:null};sizes={};colors={};activeSlot='top';renderBuilder();toast('Образ сброшен')});
- // Keep editorial demo functional if the admin hides / replaces original SKUs.
+ // The original SKU may be hidden in the local catalog.
  if(!pools.top.length||!pools.bottom.length){
   id('outfit-canvas').textContent='Добавьте в каталоге хотя бы один верх и один низ, чтобы собрать образ.';
   id('outfit-add').disabled=true;id('outfit-status').textContent='Недостаточно товаров в коллекции.';

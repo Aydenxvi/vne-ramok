@@ -111,8 +111,7 @@
     const bounds=[[Infinity,Infinity,Infinity],[-Infinity,-Infinity,-Infinity]];
     const traverse=(id,parent)=>{
       const n=j.nodes[id],m=matMul(parent,matTRS(n));
-      // Four extra meshes in the provided beanie are bulky eyewear attachments.
-      // Keep the textured knitted cap shell and omit the non-fashion goggles.
+      // The cap model also contains four separate eyewear meshes.
       if(n.mesh!==undefined){
         for(const prim of j.meshes[n.mesh].primitives){
           if((prim.mode!==undefined&&prim.mode!==4)||prim.attributes?.POSITION===undefined||prim.indices===undefined)continue;
@@ -158,7 +157,7 @@
     constructor(stage){
       this.stage=stage;this.canvas=document.createElement('canvas');this.canvas.className='outfit-3d-view';
       this.canvas.tabIndex=0;this.canvas.setAttribute('role','img');this.canvas.setAttribute('aria-label','3D-манекен с моделями одежды. Перетаскивай для поворота.');
-      // Prefer WebGL 1 for GLSL ES 1.00; the source GLB viewer was verified on this path.
+      // These shaders use GLSL ES 1.00.
       this.gl=this.canvas.getContext('webgl',{alpha:true,antialias:true,powerPreference:'default'})||this.canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'default'});
       if(!this.gl)throw Error('WebGL недоступен');
       this.uint32=(typeof WebGL2RenderingContext!=='undefined' && this.gl instanceof WebGL2RenderingContext) || !!this.gl.getExtension('OES_element_index_uint');
@@ -183,8 +182,7 @@
       this.io=new IntersectionObserver(entries=>{this.visible=entries[0]?.isIntersecting||false;if(this.visible)this.render()},{threshold:.01});this.io.observe(stage);
       this.visibility=()=>{if(!document.hidden)this.render()};document.addEventListener('visibilitychange',this.visibility);
       this.canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();this.stage.dispatchEvent(new CustomEvent('vr:outfit-3d-error',{detail:{error:'Контекст WebGL потерян'}}));},{once:true});
-      // The parent builder immediately calls update() with the real selection.
-      // Do not prefetch the unused default outfit.
+      // Wait for the first selection before loading garments.
     }
     async fetchModel(key){
       if(this.models.has(key))return this.models.get(key);
