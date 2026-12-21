@@ -10,7 +10,7 @@
 
 **Запуск Windows:** `start_windows.bat` → `http://localhost:3000`. Node.js 22.13+.
 
-**Размещение:** инструкция в [docs/DEPLOY_23.md](docs/DEPLOY_23.md), конфигурация `Dockerfile` и `render.yaml`. Публикация на внешнем сервере не выполнена — нужен GitHub/аккаунт хостинга.
+**Размещение:** инструкция в [docs/DEPLOY_23.md](DEPLOY_23.md), конфигурация `Dockerfile` и `render.yaml`. Публикация на внешнем сервере не выполнена — нужен GitHub/аккаунт хостинга.
 
 **Тесты:** `npm test` — браузерные/модульные проверки, реальные HTTP-тесты SQLite и отдельная проверка публичного деморежима. Live WebGL-рендер на Windows стоит дополнительно проверить визуально, так как среда тестирования ограничивает доступ Chromium к localhost.
 
@@ -30,20 +30,20 @@ Node.js/SQLite-бэкендом без единой npm-зависимости.
 > сделано»](#что-сознательно-не-сделано) ниже.
 
 Подробный разбор архитектурных и инженерных решений — в
-[docs/CASE_STUDY.md](docs/CASE_STUDY.md) (кейс-стади на английском, для
+[docs/CASE_STUDY.md](CASE_STUDY.md) (кейс-стади на английском, для
 рекрутеров и клиентов).
 
-![Главная страница VNE RAMOK](docs/screenshots/01-hero.png)
+![Главная страница VNE RAMOK](screenshots/01-hero.png)
 
 *Примечание: существующие скриншоты документируют предыдущий интерфейс MOTION 13–15. Новый вращаемый 3D-манекен запускается в OUTFIT STUDIO в MOTION 16.*
 
 ## MOTION 19 — 3D shader compilation fix
 
-Исправлена ошибка `ERROR: 0:12: 'max': no matching overloaded function found` в WebGL-фрагментном шейдере. Это была ошибка **исходного кода**, а не аппаратного ускорения. Добавлен регрессионный тест количества аргументов функций GLSL и обновлена диагностика. При успешном запуске показывается `VNE 19 / 3D` и `3D АКТИВНО / 360°`. Подробнее: [MOTION_19_GLSL_FIX.md](MOTION_19_GLSL_FIX.md).
+Исправлена ошибка `ERROR: 0:12: 'max': no matching overloaded function found` в WebGL-фрагментном шейдере. Это была ошибка **исходного кода**, а не аппаратного ускорения. Добавлен регрессионный тест количества аргументов функций GLSL и обновлена диагностика. При успешном запуске показывается `VNE 19 / 3D` и `3D АКТИВНО / 360°`. Подробнее: [MOTION_19_GLSL_FIX.md](history/MOTION_19_GLSL_FIX.md).
 
 ## MOTION 18 — 3D startup reliability and visible diagnostics
 
-The 3D badge is now fixed to the viewport while the Outfit Studio section is visible, even when the top of the scene has been scrolled away. The renderer is initiated by viewport detection in addition to the original intersection observer. An always-visible badge reports whether the WebGL renderer is active, pending, or blocked, with a retry button and a `?` diagnostics button. This is not a guarantee of WebGL availability on every computer. Full instructions: [MOTION_18_3D_DIAGNOSTICS.md](MOTION_18_3D_DIAGNOSTICS.md).
+The 3D badge is now fixed to the viewport while the Outfit Studio section is visible, even when the top of the scene has been scrolled away. The renderer is initiated by viewport detection in addition to the original intersection observer. An always-visible badge reports whether the WebGL renderer is active, pending, or blocked, with a retry button and a `?` diagnostics button. This is not a guarantee of WebGL availability on every computer. Full instructions: [MOTION_18_3D_DIAGNOSTICS.md](history/MOTION_18_3D_DIAGNOSTICS.md).
 
 ## MOTION 16 — Interactive 3D Outfit Studio
 
@@ -53,7 +53,7 @@ The 3D badge is now fixed to the viewport while the Outfit Studio section is vis
 начинается только при открытии секции и не нагружает браузер постоянно;
 при отключённом WebGL доступен прежний SVG-эскиз. Стилизация демонстрационная,
 а не точная виртуальная примерка. Подробности —
-[MOTION_16_3D_STUDIO.md](MOTION_16_3D_STUDIO.md).
+[MOTION_16_3D_STUDIO.md](history/MOTION_16_3D_STUDIO.md).
 
 ## MOTION 15 — Performance Edition
 
@@ -63,7 +63,7 @@ The 3D badge is now fixed to the viewport while the Outfit Studio section is vis
 **«ЭФФЕКТЫ: ПЛАВНЫЕ / ЭКО»**, если хочется снизить нагрузку ещё сильнее.
 
 Подробности изменений, ограничения измерений и инструкция проверки — в
-[MOTION_15_PERFORMANCE.md](MOTION_15_PERFORMANCE.md).
+[MOTION_15_PERFORMANCE.md](history/MOTION_15_PERFORMANCE.md).
 
 ## Содержание
 
@@ -336,4 +336,4 @@ playwright install chromium`.
 
 ---
 
-Полная инженерная история — в [docs/CASE_STUDY.md](docs/CASE_STUDY.md).
+Полная инженерная история — в [docs/CASE_STUDY.md](CASE_STUDY.md).

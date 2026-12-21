@@ -23,4 +23,4 @@ This version integrates the seven user-provided Sketchfab GLB files with a small
 4. If installing `VNE_RAMOK_20_PATCH.zip`, copy its contents into the **existing** `vne-ramok` folder with replacement. Do not run the patch folder by itself. Keep your existing `data/` directory.
 
 ## Credits
-View [3D asset attribution](assets/wardrobe-3d/credits.html). Sources all included CC BY 4.0 license metadata.
+The version 20 models carried CC BY 4.0 metadata. Keep their original credits if you distribute that release. The current studio uses a different set of models with [separate credits](../../assets/studio-23/credits.html).

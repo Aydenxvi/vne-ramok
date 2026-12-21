@@ -1,26 +1,9 @@
-# VNE RAMOK — Portfolio copy
+# VNE RAMOK
 
-Use the descriptions below when creating a personal portfolio website, CV, or project listing.
+Pick clothes from an editorial photo, try the combination on a rotating 3D mannequin and see the price update. The storefront uses plain JavaScript and WebGL. In local mode, a Node.js server stores accounts and orders in SQLite. The [public demo](https://vne-ramok-portfolio.onrender.com/) ends with an animated receipt and never charges a card.
 
-## English — project card (short)
+## О проекте
 
-**VNE RAMOK — Interactive Fashion Storefront**  
-Full-stack portfolio project featuring an editorial streetwear catalog, clickable lookbook, lightweight 3D outfit builder, demo checkout and animated receipt. Built with vanilla JavaScript, WebGL, Node.js and SQLite, and deployed on Render.
+В лукбуке можно выбрать вещь прямо на фотографии. В студии видно, как она сочетается с остальной одеждой и сколько стоит весь комплект. У манекена и одежды общая система координат, поэтому при смене вещи модель остаётся на месте.
 
-**Role / scope:** Concept, UI/UX, frontend interactions, 3D integration, backend and deployment.  
-**Links:** [Live demo](https://vne-ramok-portfolio.onrender.com/) · [Source](https://github.com/Aydenxvi/vne-ramok)
-
-## Русский — карточка проекта
-
-**VNE RAMOK — интерактивный магазин одежды**  
-Full-stack проект для портфолио: каталог стритвир-одежды, интерактивный LOOKBOOK, 3D-конструктор образов, демонстрационное оформление заказа и анимированный чек. Технологии: HTML/CSS, JavaScript, WebGL, Node.js и SQLite. Публичная демоверсия размещена на Render.
-
-**Важно:** демонстрационный проект, без реальных платежей и сохранения персональных данных посетителей.
-
-## CV — one-line
-
-Built and deployed a full-stack fashion e-commerce demo using vanilla JavaScript, WebGL, Node.js and SQLite, with an interactive 3D outfit builder, protected demo mode and automated tests.
-
-## Suggested project tags
-
-`Full Stack` · `JavaScript` · `Node.js` · `WebGL` · `SQLite` · `UI/UX` · `E-commerce Demo` · `3D` · `Responsive Design`
+[Код](https://github.com/Aydenxvi/vne-ramok) · [Скриншоты](SCREENSHOTS.md) · [Как устроен проект](CASE_STUDY.md)
